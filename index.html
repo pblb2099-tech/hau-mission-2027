@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080b0a">
+<title>HAU MISSION 2027</title>
+<style>
+:root{--bg:#080b0a;--panel:#111714;--panel2:#17211b;--line:#26352b;--green:#b7ff2a;--muted:#8c9b90;--white:#eef6ee;--red:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#142019 0,#080b0a 55%);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:18px 15px 34px}
+header{display:flex;justify-content:space-between;align-items:center;margin:8px 0 18px}.brand{font-weight:900;letter-spacing:1.5px;font-size:17px}.brand span{color:var(--green)}.tag{font-size:10px;color:var(--green);border:1px solid #45612a;padding:6px 9px;border-radius:30px;letter-spacing:1px}
+.hero{background:linear-gradient(135deg,#1b2b1e,#101713 65%);border:1px solid #30442e;border-radius:22px;padding:20px;box-shadow:0 12px 35px #0008}
+.kicker{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:800}.hero h1{font-size:30px;line-height:1.02;margin:9px 0}.hero p{color:#a9b8ac;margin:7px 0 17px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#080d0a99;border:1px solid #2b3c2d;border-radius:14px;padding:11px}.stat b{display:block;color:var(--green);font-size:21px}.stat small{color:var(--muted);font-size:10px}
+.tabs{display:flex;gap:8px;margin:18px 0;overflow:auto}.tab{background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:10px 14px;border-radius:30px;font-weight:700;white-space:nowrap}.tab.active{background:var(--green);color:#10170b;border-color:var(--green)}
+.section{display:none}.section.active{display:block}.heading{display:flex;justify-content:space-between;align-items:end;margin:18px 2px 10px}.heading h2{font-size:18px;margin:0}.heading small{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;margin-bottom:10px}
+.progressline{height:8px;background:#263229;border-radius:20px;overflow:hidden;margin:9px 0}.progressline i{display:block;height:100%;width:0;background:var(--green);border-radius:20px;transition:.2s}
+.task{display:flex;align-items:center;gap:11px;padding:12px 2px;border-bottom:1px solid #202b23}.task:last-child{border:0}.task input{appearance:none;width:21px;height:21px;border:1.5px solid #60715f;border-radius:7px;flex:none}.task input:checked{background:var(--green);border-color:var(--green)}.task input:checked:after{content:'✓';display:block;color:#10170b;font-weight:900;text-align:center;line-height:19px}.task label{flex:1}.task.done label{text-decoration:line-through;color:#718075}.time{font-size:11px;color:var(--green);min-width:94px;font-weight:700}
+.pill{font-size:10px;color:var(--green);background:#26391c;padding:5px 8px;border-radius:20px}
+.btn{border:0;background:var(--green);color:#10170b;padding:12px 15px;border-radius:12px;font-weight:900;width:100%;margin-top:8px}.btn.secondary{background:#1c2920;color:var(--green);border:1px solid #3b5633}
+.subjects{display:grid;grid-template-columns:1fr 1fr;gap:9px}.subject{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px}.subject b{display:block;font-size:14px}.subject small{color:var(--muted)}
+.timer{text-align:center;padding:24px 10px}.clock{font-size:52px;font-weight:900;color:var(--green);letter-spacing:2px}.timer p{color:var(--muted)}
+.weekrow{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #263229}.weekrow input{accent-color:var(--green);width:19px;height:19px}.weekrow span{flex:1}
+footer{text-align:center;color:#58665b;font-size:10px;margin:24px 0 5px;letter-spacing:1px}
+</style></head>
+<body>
+<header><div class="brand">HAU <span>MISSION</span> 2027</div><div class="tag">DISCIPLINE MODE</div></header>
+<div class="hero">
+ <div class="kicker">YOUR AGRICULTURE DREAM STARTS HERE</div><h1>NO EXCUSES.<br><span style="color:var(--green)">JUST PROGRESS.</span></h1>
+ <p id="today">Daily mission • Build your consistency</p>
+ <div class="stats"><div class="stat"><b id="doneCount">0/10</b><small>TASKS DONE</small></div><div class="stat"><b id="percent">0%</b><small>DAILY PROGRESS</small></div><div class="stat"><b>5 AM</b><small>WAKE-UP</small></div></div>
+</div>
+<nav class="tabs"><button class="tab active" data-tab="todayTab">TODAY</button><button class="tab" data-tab="weekTab">WEEKLY MISSIONS</button><button class="tab" data-tab="focusTab">FOCUS TIMER</button></nav>
+<section id="todayTab" class="section active">
+ <div class="heading"><h2>Daily Schedule</h2><small>Tap to complete</small></div>
+ <div class="card"><div style="display:flex;justify-content:space-between"><b>Mission progress</b><span class="pill" id="progressLabel">0% COMPLETE</span></div><div class="progressline"><i id="progressBar"></i></div>
+ <div id="tasks"></div></div>
+ <div class="heading"><h2>Subject targets</h2><small>Daily focus</small></div>
+ <div class="subjects">
+ <div class="subject"><b>CHEMISTRY</b><small>Concepts + practice</small></div><div class="subject"><b>BIOLOGY</b><small>NCERT + diagrams</small></div>
+ <div class="subject"><b>AGRICULTURE</b><small>Core concepts + notes</small></div><div class="subject"><b>LANGUAGE</b><small>English / Hindi</small></div>
+ </div>
+ <button class="btn secondary" onclick="resetDay()">RESET TODAY'S CHECKLIST</button>
+</section>
+<section id="weekTab" class="section">
+ <div class="heading"><h2>Weekly Missions</h2><small>Reset each new week manually</small></div>
+ <div class="card"><div class="kicker">WEEKLY TARGETS</div><div id="weekly"></div></div>
+ <div class="card"><b>Sunday = Test + Analysis</b><p style="color:var(--muted);font-size:13px">Revise the week, attempt a mock or subject test, analyse every mistake and plan the next week.</p></div>
+</section>
+<section id="focusTab" class="section">
+ <div class="card timer"><div class="kicker">DEEP WORK SESSION</div><div class="clock" id="clock">25:00</div><p id="timerStatus">Ready when you are.</p><button class="btn" id="startBtn" onclick="toggleTimer()">START FOCUS</button><button class="btn secondary" onclick="resetTimer()">RESET TIMER</button></div>
+ <div class="card"><b>Focus rule</b><p style="color:var(--muted);font-size:13px">Keep your phone away. Work on one topic. Take a proper break between sessions.</p></div>
+</section>
+<footer>BUILT FOR THE HAU MISSION • ONE DAY AT A TIME</footer>
+<script>
+const schedule=[
+["05:00–05:20","Wake up + freshen up"],["05:20–06:50","Chemistry — concepts"],["06:50–07:30","Breakfast"],["07:30–08:00","Biology quick revision"],["08:00–10:00","GYM — fixed session"],["10:00–11:00","Bath + breakfast"],["11:00–12:30","Agriculture — concepts"],["12:30–13:30","Lunch + rest"],["13:30–14:00","Library preparation"],["14:00–16:00","Biology — deep study"],["16:00–16:30","Break"],["16:30–18:30","Agriculture — practice"],["18:30–19:00","Break"],["19:00–20:00","English / Hindi"],["20:00–20:30","Dinner"],["20:30–21:30","MCQs + PYQs"],["21:30–22:00","Revision + plan tomorrow"],["22:00","Sleep"]];
+const dailyTasks=["Wake up by 5 AM","Chemistry study block","Biology study block","Gym 8–10 AM","Agriculture study block","Afternoon deep study","Language practice","MCQs / PYQs practice","Mistake notebook + revision","Sleep by 10 PM"];
+const weeklyTasks=["Complete planned Chemistry topics","Complete planned Biology topics","Complete planned Agriculture topics","5 language practice sessions","3 chapter / topic tests","600 mixed subject MCQs (build up gradually)","Sunday mock + mistake analysis"];
+const todayKey=()=>new Date().toISOString().slice(0,10);
+function load(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
+function save(key,a){localStorage.setItem(key,JSON.stringify(a))}
+function render(){
+ document.getElementById("today").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})+" • Daily mission";
+ let checked=load("daily-"+todayKey());let root=document.getElementById("tasks");root.innerHTML="";
+ schedule.forEach(([t,n],i)=>{let d=document.createElement("div");d.className="task"+(checked.includes(i)?" done":"");d.innerHTML=`<span class="time">${t}</span><label>${n}</label>`;let inp=document.createElement("input");inp.type="checkbox";inp.checked=checked.includes(i);inp.setAttribute("aria-label","Complete "+n);inp.onchange=()=>{let a=load("daily-"+todayKey());a=inp.checked?[...a,i]:a.filter(x=>x!==i);save("daily-"+todayKey(),a);render()};d.appendChild(inp);root.appendChild(d)});
+ let n=checked.length,p=Math.round(n/schedule.length*100);document.getElementById("doneCount").textContent=n+"/"+schedule.length;document.getElementById("percent").textContent=p+"%";document.getElementById("progressLabel").textContent=p+"% COMPLETE";document.getElementById("progressBar").style.width=p+"%";
+ let w=load("weekly");let wr=document.getElementById("weekly");wr.innerHTML="";weeklyTasks.forEach((s,i)=>{let d=document.createElement("div");d.className="weekrow";let inp=document.createElement("input");inp.type="checkbox";inp.checked=w.includes(i);inp.onchange=()=>{let a=load("weekly");a=inp.checked?[...a,i]:a.filter(x=>x!==i);save("weekly",a)};let sp=document.createElement("span");sp.textContent=s;d.append(inp,sp);wr.appendChild(d)});
+}
+function resetDay(){if(confirm("Reset today's checklist?")){localStorage.removeItem("daily-"+todayKey());render()}}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")});
+let seconds=1500,interval=null;function showTime(){document.getElementById("clock").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
+function toggleTimer(){let b=document.getElementById("startBtn");if(interval){clearInterval(interval);interval=null;b.textContent="RESUME FOCUS";document.getElementById("timerStatus").textContent="Paused."}else{b.textContent="PAUSE SESSION";document.getElementById("timerStatus").textContent="Stay focused.";interval=setInterval(()=>{seconds--;showTime();if(seconds<=0){clearInterval(interval);interval=null;b.textContent="START AGAIN";document.getElementById("timerStatus").textContent="Session complete. Take a break.";navigator.vibrate?.([150,80,150])}},1000)}}
+function resetTimer(){clearInterval(interval);interval=null;seconds=1500;showTime();document.getElementById("startBtn").textContent="START FOCUS";document.getElementById("timerStatus").textContent="Ready when you are."}
+render();showTime();
+</script></body></html>
